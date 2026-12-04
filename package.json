@@ -1,0 +1,14 @@
+{
+  "name": "advent-of-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "day": "node run.ts",
+    "watch": "node --watch run.ts",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
