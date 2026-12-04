@@ -13,10 +13,13 @@ function solve(text: string) {
 
   const counted = [...timesSeen.entries()].map(([id, count]) => ({ id, count }));
 
-  return counted
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 3)
-    .reduce((product, item) => product * item.id, 1);
+  return (
+    counted
+      // .sort((a, b) => b.count - a.count)
+      .sort((a, b) => a.count - b.count)
+      .slice(0, 3)
+      .reduce((product, item) => product * item.id, 1)
+  );
 }
 
 console.log(solve(input));
