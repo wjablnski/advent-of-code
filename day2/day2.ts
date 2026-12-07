@@ -3,9 +3,9 @@ import { join } from 'node:path';
 
 const input = readFileSync(join(import.meta.dirname, 'data.txt'), 'utf8').trim();
 
-function solve(waypoints: string) {
-  const road = 'roygbv';
+const road = 'roygbv';
 
+function solve(waypoints: string) {
   let current = 0;
   let distance = 0;
 
@@ -23,14 +23,40 @@ function solve(waypoints: string) {
 
 console.log(solve(input));
 
-// start
-// roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-// ^
+function calculateDistance(a: string, b: string) {
+  const indexA = road.indexOf(a);
+  const indexB = road.indexOf(b);
+  let steps = indexB - indexA;
+  if (steps <= 0) steps += 6;
+  return steps;
+}
 
-// 1 step = distance 1
-// roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-//  ^
+function solve2(waypoints: string) {
+  const programColorsWithCount = new Map<string, number>();
+  for (const color of input) {
+    programColorsWithCount.set(color, (programColorsWithCount.get(color) ?? 0) + 1);
+  }
 
-// 2 step = distance 3
-// roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-//     ^
+  let currentColor = 'r';
+  let distance = 0;
+
+  for (const _ of waypoints) {
+    let longestDistance = 0;
+    let bestColor = '';
+    for (const [color, count] of programColorsWithCount.entries()) {
+      if (count > 0) {
+        const currentDistance = calculateDistance(currentColor, color);
+        if (longestDistance < currentDistance) {
+          longestDistance = currentDistance;
+          bestColor = color;
+        }
+      }
+    }
+    distance += longestDistance;
+    programColorsWithCount.set(bestColor, programColorsWithCount.get(bestColor)! - 1);
+    currentColor = bestColor;
+  }
+  return distance;
+}
+
+console.log(solve2(input));
