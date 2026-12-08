@@ -67,3 +67,35 @@ for (const a of arrayOfButtons) {
 }
 
 console.log([...numbersSet].reduce((prev, current) => prev + current, 0));
+
+// part2
+
+function operation2(display: string, button: string): string {
+  if (button.startsWith('*')) return multiplyDisplayValue(display, button.slice(1));
+  if (button.startsWith('/')) return divideDisplayValue(display, button.slice(1));
+  if (button.includes('->')) {
+    const [from, to] = button.split('->');
+    return replaceDisplayValue(display, from, to);
+  }
+  if (button === 'oct') return replaceDisplayWithOctalRepresentation(display);
+  if (button === 'bksp') return removeDigitFromDisplay(display);
+  return addToDisplay(display, button);
+}
+
+const toVisit = ['0'];
+
+const numberSet2 = new Set<number>();
+
+while (toVisit.length != 0) {
+  const element = toVisit.pop()!;
+  for (const a of arrayOfButtons) {
+    const newToVisit = operation2(element, a).length > 4 ? element : operation2(element, a);
+
+    if (!numberSet2.has(Number(newToVisit))) {
+      numberSet2.add(Number(newToVisit));
+      toVisit.push(newToVisit);
+    }
+  }
+}
+
+console.log([...numberSet2].reduce((prev, current) => prev + current, 0));
