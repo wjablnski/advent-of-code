@@ -27,12 +27,10 @@ type BarcodeValue = (typeof BarcodeValues)[keyof typeof BarcodeValues];
 // ? y
 
 console.log(barcodes);
-
 let sum = 0;
 
-for (const barcode of barcodes) {
-  const numberOfUniqueValues = new Set([...barcode].filter((symbol) => symbol !== BarcodeValues.IllegibleColor)).size || 1;
-  const symbols = barcode.split('') as Array<BarcodeValue>;
+function calculatePatternLength(symbols: BarcodeValue[]) {
+  const numberOfUniqueValues = new Set(symbols.filter((symbol) => symbol !== BarcodeValues.IllegibleColor)).size || 1;
   console.log(symbols);
 
   let patternLength = numberOfUniqueValues;
@@ -57,7 +55,18 @@ for (const barcode of barcodes) {
     }
     // console.log(patternLength);
   } while (conflict);
-  sum += patternLength;
+
+  return patternLength;
+}
+
+for (const barcode of barcodes) {
+  sum += calculatePatternLength([...barcode] as BarcodeValue[]);
 }
 
 console.log(sum);
+
+// part2
+
+const barcode2 = [...barcodes.join('')] as BarcodeValue[];
+
+console.log(calculatePatternLength(barcode2));
